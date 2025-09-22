@@ -1,0 +1,283 @@
+/* --- Ogólne Style --- */
+:root {
+    --bg-main: #2c3e50;
+    --bg-form: #34495e;
+    --bg-input: #2c3e50;
+    --text-light: #ecf0f1;
+    --text-muted: #bdc3c7;
+    --accent-blue: #3498db;
+    --accent-blue-hover: #2980b9;
+    --accent-green: #2ecc71;
+    --accent-red: #e74c3c;
+    --border-color: #4a627a;
+    --shadow-color: rgba(0, 0, 0, 0.2);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-light);
+    line-height: 1.6;
+    padding: 2rem;
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.main-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-form);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.form-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.form-header p {
+    color: var(--text-muted);
+}
+
+/* --- Sekcje i Pola Formularza --- */
+fieldset {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    animation: slideInUp 0.6s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+legend {
+    padding: 0 0.5rem;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: var(--accent-blue);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-light);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.25);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.hidden {
+    display: none;
+}
+
+/* --- Przyciski --- */
+button,
+.button-like {
+    border-radius: 6px;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+#generate-pdf-btn {
+    width: 100%;
+    background: var(--accent-green);
+    color: white;
+    font-size: 1.2rem;
+    margin-top: 1rem;
+}
+
+#generate-pdf-btn:hover {
+    background: #27ae60;
+}
+
+#generate-pdf-btn:disabled {
+    background: #555;
+    cursor: not-allowed;
+}
+
+.add-step-btn {
+    background: var(--accent-blue);
+    color: white;
+}
+
+.add-step-btn:hover {
+    background: var(--accent-blue-hover);
+}
+
+.delete-step-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 5px;
+    opacity: 0.6;
+}
+
+.delete-step-btn:hover {
+    opacity: 1;
+    color: var(--accent-red);
+    transform: scale(1.1);
+}
+
+/* --- Stylowanie Bloku Kroku --- */
+.step-block {
+    position: relative;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-top: 1rem;
+}
+
+.step-block h4 {
+    margin-bottom: 1rem;
+    color: var(--text-light);
+}
+
+/* --- Custom File Input --- */
+.file-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.custom-file-input {
+    display: none;
+}
+
+.file-input-label {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: #555;
+    color: var(--text-light);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin: 0;
+}
+
+.file-input-label:hover {
+    background: #666;
+}
+
+.file-name {
+    margin-left: 1rem;
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+/* --- Przyciski Zapisz/Wczytaj --- */
+.project-actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    justify-content: center;
+    align-items: stretch;
+    /* NOWOŚĆ: Ujednolica wysokość przycisków */
+}
+
+/* NOWOŚĆ: Reguła dla kontenera przycisku "Wczytaj Projekt" */
+.project-actions>div {
+    flex: 1;
+    max-width: 250px;
+    display: flex;
+}
+
+.project-actions button,
+.project-actions .button-like {
+    background-color: var(--accent-blue);
+    color: white;
+    flex: 1;
+    /* Ujednolica szerokość przycisków */
+    max-width: 250px;
+    /* Opcjonalnie: zapobiega nadmiernemu rozciąganiu */
+
+    /* NOWOŚĆ: Centruje zawartość i stabilizuje wysokość */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.project-actions button:hover,
+.project-actions .button-like:hover {
+    background-color: var(--accent-blue-hover);
+}

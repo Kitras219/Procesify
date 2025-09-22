@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Procesify - Generator Dokumentacji</title>
+    <!-- Czcionka dla interfejsu -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="main-container">
+        <header class="form-header">
+            <h2>Procesify</h2>
+            <p>Stwórz profesjonalną dokumentację procesową w kilka chwil.</p>
+        </header>
+
+        <!-- NOWOŚĆ: Przyciski Zapisz/Wczytaj -->
+        <div class="project-actions">
+            <button type="button" id="save-project-btn">💾 Zapisz Projekt</button>
+            <label for="load-project-input" class="button-like">📂 Wczytaj Projekt</label>
+            <input type="file" id="load-project-input" accept=".json" style="display: none;">
+        </div>
+
+        <form id="instruction-form">
+            <!-- === SEKCJA GŁÓWNA (WSPÓLNA) === -->
+            <fieldset>
+                <legend><span class="legend-icon">📄</span>Dane Dokumentu</legend>
+                <div class="form-grid">
+                    <div>
+                        <label for="doc-type">Typ dokumentu:</label>
+                        <select id="doc-type">
+                            <option value="SWI" selected>SWI - Instrukcja Pracy Standardowej</option>
+                            <option value="QC">QC - Karta Kontroli Jakości</option>
+                            <option value="SC" disabled>SC - Karta Ustawień Maszyny (wkrótce)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="company-logo">Logo firmy (opcjonalne):</label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="company-logo" class="custom-file-input" accept="image/*">
+                            <label for="company-logo" class="file-input-label">Wybierz plik</label>
+                            <span class="file-name">Nie wybrano pliku</span>
+                        </div>
+                    </div>
+                    <!-- Pola wspólne -->
+                    <div>
+                        <label for="author">Autor:</label>
+                        <input type="text" id="author" placeholder="Jan Kowalski">
+                    </div>
+                    <div>
+                        <label for="approver">Akceptujący:</label>
+                        <input type="text" id="approver" placeholder="Adam Nowak">
+                    </div>
+                    <div>
+                        <label for="revision">Rewizja:</label>
+                        <input type="number" min="1" id="revision" value="1">
+                    </div>
+
+                    <!-- Pola specyficzne dla SWI -->
+                    <div class="field-group swi-field">
+                        <label for="swi-title">Tytuł Instrukcji (SWI):</label>
+                        <input type="text" id="swi-title" placeholder="Montaż komponentu X">
+                    </div>
+                    <div class="field-group swi-field">
+                        <label for="swi-doc-number">Numer dokumentu (SWI):</label>
+                        <input type="text" id="swi-doc-number" readonly placeholder="Generowany automatycznie...">
+                    </div>
+
+                    <!-- Pola specyficzne dla QC -->
+                    <div class="field-group qc-field hidden">
+                        <label for="product-name">Produkt (QC):</label>
+                        <input type="text" id="product-name" placeholder="np. Komponent A-123">
+                    </div>
+                    <div class="field-group qc-field hidden">
+                        <label for="swi-revision">Aktualna rewizja SWI:</label>
+                        <input type="text" id="swi-revision" placeholder="np. rev. 3">
+                    </div>
+                    <div class="field-group qc-field hidden">
+                        <label for="sc-revision">Aktualna rewizja SC:</label>
+                        <input type="text" id="sc-revision" placeholder="np. rev. 2">
+                    </div>
+                </div>
+                <!-- Pole Wydział przeniesione poza siatkę dla lepszego układu -->
+                <div class="field-group swi-field" style="margin-top: 1.5rem;">
+                    <label for="department">Wydział (SWI):</label>
+                    <input type="text" id="department" placeholder="Montaż końcowy">
+                </div>
+            </fieldset>
+
+            <!-- === SEKCJA KROKÓW (DYNAMICZNA) === -->
+            <div id="swi-steps-section" class="steps-section swi-field">
+                <fieldset>
+                    <legend><span class="legend-icon">👣</span>Kroki Instrukcji (SWI)</legend>
+                    <div id="swi-steps-container"></div>
+                    <button type="button" class="add-step-btn" data-type="swi">➕ Dodaj Krok</button>
+                </fieldset>
+            </div>
+
+            <div id="qc-steps-section" class="steps-section qc-field hidden">
+                <fieldset>
+                    <legend><span class="legend-icon">📏</span>Punkty Kontrolne (QC)</legend>
+                    <div id="qc-steps-container"></div>
+                    <button type="button" class="add-step-btn" data-type="qc">➕ Dodaj Punkt Kontrolny</button>
+                </fieldset>
+            </div>
+
+            <!-- === SEKCJA UWAG (WSPÓLNA DLA SWI) === -->
+            <div id="safety-notes-section" class="swi-field">
+                <fieldset>
+                    <legend><span class="legend-icon">⚠️</span>Informacje Dodatkowe (SWI)</legend>
+                    <label for="safety-notes">Uwagi BHP:</label>
+                    <textarea id="safety-notes" rows="4" placeholder="Zawsze noś okulary ochronne..."></textarea>
+                </fieldset>
+            </div>
+
+            <button type="submit" id="generate-pdf-btn">Generuj PDF</button>
+        </form>
+    </div>
+
+    <!-- Biblioteki do generowania PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"
+        xintegrity="sha512-w61kvDEdEhHsvLOImp5LgMiJ3ofMjJ3Z2i3p6UZ2fL3E4DsPAfjsV9ksbCuzRSP90iJj25LbbK5d2GrS/uY6og=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"
+        xintegrity="sha512-nNkHPz+lD0W_VDB3HnSFDR8C/dI7SRgVNYiIhrpA5vrKOLK2s/e9w3S0yL2Yk7Lh_8HLSj2iQG4rKjP12Kklw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
