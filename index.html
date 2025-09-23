@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Procesify - Generator Dokumentacji</title>
-    <!-- Czcionka dla interfejsu -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
@@ -13,124 +12,141 @@
 </head>
 
 <body>
-
     <div class="main-container">
         <header class="form-header">
             <h2>Procesify</h2>
             <p>Stwórz profesjonalną dokumentację procesową w kilka chwil.</p>
         </header>
 
-        <!-- NOWOŚĆ: Przyciski Zapisz/Wczytaj -->
         <div class="project-actions">
-            <button type="button" id="save-project-btn">💾 Zapisz Projekt</button>
-            <label for="load-project-input" class="button-like">📂 Wczytaj Projekt</label>
-            <input type="file" id="load-project-input" accept=".json" style="display: none;">
+            <button id="save-project-btn" class="button-like">💾 Zapisz Projekt</button>
+            <div>
+                <input type="file" id="load-project-input" class="custom-file-input" accept=".json">
+                <label for="load-project-input" class="button-like">📁 Wczytaj Projekt</label>
+            </div>
         </div>
 
         <form id="instruction-form">
-            <!-- === SEKCJA GŁÓWNA (WSPÓLNA) === -->
             <fieldset>
-                <legend><span class="legend-icon">📄</span>Dane Dokumentu</legend>
+                <legend>📜 Dane Dokumentu</legend>
                 <div class="form-grid">
                     <div>
                         <label for="doc-type">Typ dokumentu:</label>
                         <select id="doc-type">
-                            <option value="SWI" selected>SWI - Instrukcja Pracy Standardowej</option>
-                            <option value="QC">QC - Karta Kontroli Jakości</option>
-                            <option value="SC" disabled>SC - Karta Ustawień Maszyny (wkrótce)</option>
+                            <option value="IPS" selected>Instrukcja Pracy Standardowej (IPS)</option>
+                            <option value="KK">Karta Kontroli (KK)</option>
+                            <option value="KU">Karta Ustawień (KU)</option>
                         </select>
                     </div>
                     <div>
-                        <label for="company-logo">Logo firmy (opcjonalne):</label>
+                        <label for="company-logo">Logo firmy (opcjonalnie):</label>
                         <div class="file-input-wrapper">
                             <input type="file" id="company-logo" class="custom-file-input" accept="image/*">
                             <label for="company-logo" class="file-input-label">Wybierz plik</label>
                             <span class="file-name">Nie wybrano pliku</span>
                         </div>
                     </div>
+
                     <!-- Pola wspólne -->
                     <div>
                         <label for="author">Autor:</label>
-                        <input type="text" id="author" placeholder="Jan Kowalski">
+                        <input type="text" id="author">
                     </div>
                     <div>
                         <label for="approver">Akceptujący:</label>
-                        <input type="text" id="approver" placeholder="Adam Nowak">
+                        <input type="text" id="approver">
                     </div>
                     <div>
                         <label for="revision">Rewizja:</label>
                         <input type="number" min="1" id="revision" value="1">
                     </div>
 
-                    <!-- Pola specyficzne dla SWI -->
-                    <div class="field-group swi-field">
-                        <label for="swi-title">Tytuł Instrukcji (SWI):</label>
-                        <input type="text" id="swi-title" placeholder="Montaż komponentu X">
+                    <!-- Pola dla IPS -->
+                    <div class="ips-field form-field">
+                        <label for="ips-title">Tytuł instrukcji:</label>
+                        <input type="text" id="ips-title" required>
                     </div>
-                    <div class="field-group swi-field">
-                        <label for="swi-doc-number">Numer dokumentu (SWI):</label>
-                        <input type="text" id="swi-doc-number" readonly placeholder="Generowany automatycznie...">
+                    <div class="ips-field form-field">
+                        <label for="ips-doc-number">Numer dokumentu:</label>
+                        <input type="text" id="ips-doc-number" readonly>
+                    </div>
+                    <div class="ips-field form-field">
+                        <label for="department">Wydział:</label>
+                        <input type="text" id="department">
                     </div>
 
-                    <!-- Pola specyficzne dla QC -->
-                    <div class="field-group qc-field hidden">
-                        <label for="product-name">Produkt (QC):</label>
-                        <input type="text" id="product-name" placeholder="np. Komponent A-123">
+                    <!-- Pola dla KK -->
+                    <div class="kk-field ku-field form-field hidden">
+                        <label for="product-name">Produkt / Numer Produktu:</label>
+                        <input type="text" id="product-name" required>
                     </div>
-                    <div class="field-group qc-field hidden">
-                        <label for="swi-revision">Aktualna rewizja SWI:</label>
-                        <input type="text" id="swi-revision" placeholder="np. rev. 3">
+                    <div class="kk-field form-field hidden">
+                        <label for="ips-revision">Aktualna rewizja IPS:</label>
+                        <input type="text" id="ips-revision">
                     </div>
-                    <div class="field-group qc-field hidden">
-                        <label for="sc-revision">Aktualna rewizja SC:</label>
-                        <input type="text" id="sc-revision" placeholder="np. rev. 2">
+                    <div class="kk-field form-field hidden">
+                        <label for="ku-revision">Aktualna rewizja KU:</label>
+                        <input type="text" id="ku-revision">
                     </div>
-                </div>
-                <!-- Pole Wydział przeniesione poza siatkę dla lepszego układu -->
-                <div class="field-group swi-field" style="margin-top: 1.5rem;">
-                    <label for="department">Wydział (SWI):</label>
-                    <input type="text" id="department" placeholder="Montaż końcowy">
                 </div>
             </fieldset>
 
-            <!-- === SEKCJA KROKÓW (DYNAMICZNA) === -->
-            <div id="swi-steps-section" class="steps-section swi-field">
-                <fieldset>
-                    <legend><span class="legend-icon">👣</span>Kroki Instrukcji (SWI)</legend>
-                    <div id="swi-steps-container"></div>
-                    <button type="button" class="add-step-btn" data-type="swi">➕ Dodaj Krok</button>
-                </fieldset>
-            </div>
+            <!-- Sekcja BHP (tylko dla IPS) -->
+            <fieldset class="ips-field form-field">
+                <legend>🛡️ BHP</legend>
+                <label>Wymagane Środki Ochrony Indywidualnej (ŚOI):</label>
+                <div class="ppe-grid">
+                    <div class="ppe-item"><input type="checkbox" id="ppe-gloves"
+                            data-ppe-name="Rękawice ochronne"><label for="ppe-gloves"><img src="rekawice.png"
+                                alt="Rękawice"><span>Rękawice</span></label></div>
+                    <div class="ppe-item"><input type="checkbox" id="ppe-glasses"
+                            data-ppe-name="Okulary ochronne"><label for="ppe-glasses"><img src="okulary.png"
+                                alt="Okulary"><span>Okulary</span></label></div>
+                    <div class="ppe-item"><input type="checkbox" id="ppe-ear" data-ppe-name="Ochrona słuchu"><label
+                            for="ppe-ear"><img src="sluchawki.png" alt="Słuch"><span>Słuch</span></label></div>
+                    <div class="ppe-item"><input type="checkbox" id="ppe-helmet" data-ppe-name="Kask ochronny"><label
+                            for="ppe-helmet"><img src="kask.png" alt="Kask"><span>Kask</span></label></div>
+                    <div class="ppe-item"><input type="checkbox" id="ppe-shoes" data-ppe-name="Obuwie ochronne"><label
+                            for="ppe-shoes"><img src="obuwie.png" alt="Obuwie"><span>Obuwie</span></label></div>
+                    <div class="ppe-item"><input type="checkbox" id="ppe-mask" data-ppe-name="Maska ochronna"><label
+                            for="ppe-mask"><img src="maska.png" alt="Maska"><span>Maska</span></label></div>
+                </div>
+                <label for="safety-notes">Dodatkowe uwagi BHP:</label>
+                <textarea id="safety-notes" rows="3" placeholder="np. Zachowaj szczególną ostrożność..."></textarea>
+            </fieldset>
 
-            <div id="qc-steps-section" class="steps-section qc-field hidden">
-                <fieldset>
-                    <legend><span class="legend-icon">📏</span>Punkty Kontrolne (QC)</legend>
-                    <div id="qc-steps-container"></div>
-                    <button type="button" class="add-step-btn" data-type="qc">➕ Dodaj Punkt Kontrolny</button>
-                </fieldset>
-            </div>
+            <!-- Sekcja kroków IPS -->
+            <fieldset class="ips-field form-field">
+                <legend>📋 Kroki Instrukcji</legend>
+                <div id="ips-steps-container"></div>
+                <button type="button" class="add-step-btn" data-type="ips">➕ Dodaj Krok</button>
+            </fieldset>
 
-            <!-- === SEKCJA UWAG (WSPÓLNA DLA SWI) === -->
-            <div id="safety-notes-section" class="swi-field">
-                <fieldset>
-                    <legend><span class="legend-icon">⚠️</span>Informacje Dodatkowe (SWI)</legend>
-                    <label for="safety-notes">Uwagi BHP:</label>
-                    <textarea id="safety-notes" rows="4" placeholder="Zawsze noś okulary ochronne..."></textarea>
-                </fieldset>
-            </div>
+            <!-- Sekcja punktów KK -->
+            <fieldset class="kk-field form-field hidden">
+                <legend>📊 Punkty Kontrolne</legend>
+                <div id="kk-steps-container"></div>
+                <button type="button" class="add-step-btn" data-type="kk">➕ Dodaj Punkt</button>
+            </fieldset>
+
+            <!-- Sekcja ustawień KU -->
+            <fieldset class="ku-field form-field hidden">
+                <legend>🛠️ Ustawienia Maszyny</legend>
+                <div class="form-grid">
+                    <div>
+                        <label for="operator-count">Liczba operatorów w procesie:</label>
+                        <input type="number" id="operator-count" min="1" value="1">
+                    </div>
+                </div>
+                <div id="ku-operators-container"></div>
+            </fieldset>
 
             <button type="submit" id="generate-pdf-btn">Generuj PDF</button>
         </form>
     </div>
 
-    <!-- Biblioteki do generowania PDF -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"
-        xintegrity="sha512-w61kvDEdEhHsvLOImp5LgMiJ3ofMjJ3Z2i3p6UZ2fL3E4DsPAfjsV9ksbCuzRSP90iJj25LbbK5d2GrS/uY6og=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"
-        xintegrity="sha512-nNkHPz+lD0W_VDB3HnSFDR8C/dI7SRgVNYiIhrpA5vrKOLK2s/e9w3S0yL2Yk7Lh_8HLSj2iQG4rKjP12Kklw=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
     <script src="script.js"></script>
 </body>
 

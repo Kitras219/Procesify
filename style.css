@@ -169,16 +169,20 @@ button,
     cursor: not-allowed;
 }
 
-.add-step-btn {
+.add-step-btn,
+.add-tool-btn {
     background: var(--accent-blue);
     color: white;
+    margin-top: 1rem;
 }
 
-.add-step-btn:hover {
+.add-step-btn:hover,
+.add-tool-btn:hover {
     background: var(--accent-blue-hover);
 }
 
-.delete-step-btn {
+.delete-step-btn,
+.delete-tool-btn {
     position: absolute;
     top: 10px;
     right: 10px;
@@ -190,14 +194,17 @@ button,
     opacity: 0.6;
 }
 
-.delete-step-btn:hover {
+.delete-step-btn:hover,
+.delete-tool-btn:hover {
     opacity: 1;
     color: var(--accent-red);
     transform: scale(1.1);
 }
 
-/* --- Stylowanie Bloku Kroku --- */
-.step-block {
+/* --- Stylowanie Bloków Dynamicznych --- */
+.step-block,
+.tool-block,
+.operator-block {
     position: relative;
     background: var(--bg-input);
     border: 1px solid var(--border-color);
@@ -206,9 +213,15 @@ button,
     margin-top: 1rem;
 }
 
-.step-block h4 {
+.step-block h4,
+.tool-block h4,
+.operator-block h4 {
     margin-bottom: 1rem;
     color: var(--text-light);
+}
+
+.operator-block {
+    border-left: 4px solid var(--accent-blue);
 }
 
 /* --- Custom File Input --- */
@@ -251,10 +264,8 @@ button,
     margin-bottom: 2rem;
     justify-content: center;
     align-items: stretch;
-    /* NOWOŚĆ: Ujednolica wysokość przycisków */
 }
 
-/* NOWOŚĆ: Reguła dla kontenera przycisku "Wczytaj Projekt" */
 .project-actions>div {
     flex: 1;
     max-width: 250px;
@@ -266,11 +277,6 @@ button,
     background-color: var(--accent-blue);
     color: white;
     flex: 1;
-    /* Ujednolica szerokość przycisków */
-    max-width: 250px;
-    /* Opcjonalnie: zapobiega nadmiernemu rozciąganiu */
-
-    /* NOWOŚĆ: Centruje zawartość i stabilizuje wysokość */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -280,4 +286,62 @@ button,
 .project-actions button:hover,
 .project-actions .button-like:hover {
     background-color: var(--accent-blue-hover);
+}
+
+/* --- Sekcja BHP (PPE) --- */
+.ppe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 1.5rem;
+    max-width: 450px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.ppe-item input[type="checkbox"] {
+    display: none;
+}
+
+.ppe-item label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-input);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    height: 100%;
+}
+
+.ppe-item label:hover {
+    border-color: var(--accent-blue-hover);
+    background-color: #4a627a;
+}
+
+.ppe-item input[type="checkbox"]:checked+label {
+    border-color: var(--accent-blue);
+    background-color: var(--accent-blue);
+    color: white;
+}
+
+.ppe-item img {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 0.5rem;
+    object-fit: contain;
+    transition: transform 0.2s ease-in-out;
+}
+
+.ppe-item label:hover img {
+    transform: scale(1.05);
+}
+
+.ppe-item span {
+    font-weight: bold;
+    text-align: center;
 }
